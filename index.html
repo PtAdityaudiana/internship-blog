@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Journey at PT Laksita Emi Saguna | Putu Aditya Udiana</title>
+  <meta name="description" content="Dokumentasi perjalanan magang Putu Aditya Udiana sebagai Software Engineering Intern di PT Laksita Emi Saguna." />
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       BLOG HEADER (CLEAN BLOGGER STYLE)
+       ======================================================================== -->
+  <header class="blog-header" role="banner">
+    <div class="header-container">
+      
+      <!-- Left: Hamburger Toggle for Slide-Over Drawer -->
+      <div class="header-left">
+        <button id="drawerToggleBtn" class="icon-btn" aria-label="Buka menu navigasi" title="Menu Navigasi">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center: Main Blog Title (No Hover Color Change) -->
+      <div class="header-center">
+        <h1 class="blog-title">
+          <a href="index.html" id="brandLogo">Internship Journey at PT Laksita Emi Saguna</a>
+        </h1>
+      </div>
+
+      <!-- Right: Search Trigger Button -->
+      <div class="header-right">
+        <button id="searchOpenBtn" class="icon-btn" aria-label="Cari artikel magang" title="Cari Postingan">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SEARCH MODAL OVERLAY
+       ======================================================================== -->
+  <div id="searchOverlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Pencarian Artikel">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari topik atau kata kunci artikel..." autocomplete="off" />
+        <button id="searchCloseBtn" class="search-close-btn" aria-label="Tutup pencarian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="search-modal-body">
+        <p>Topik populer:</p>
+        <div class="search-hints">
+          <span class="search-hint-tag" data-query="SIMPEG">SIMPEG</span>
+          <span class="search-hint-tag" data-query="Penganggaran">SIM Penganggaran</span>
+          <span class="search-hint-tag" data-query="RPL">SIM RPL</span>
+          <span class="search-hint-tag" data-query="User Guide">User Guide</span>
+          <span class="search-hint-tag" data-query="Testing">Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER SIDE MENU (DRAWER / OFFCANVAS)
+       ======================================================================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  
+  <aside id="slideDrawer" class="slide-drawer" role="complementary" aria-label="Menu Samping dan Profil">
+    <!-- Drawer Header -->
+    <div class="drawer-header">
+      <span class="drawer-header-title">Tentang Penulis</span>
+      <button id="drawerCloseBtn" class="drawer-close-btn" aria-label="Tutup menu">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Author Profile Card -->
+    <div class="profile-card">
+      <div class="avatar-wrapper">
+        <!-- ==================================================================
+             CUSTOMIZE: Foto Profil Penulis
+             Ganti atribut src di bawah dengan URL foto profil Anda
+             ================================================================== -->
+        <img 
+          src="image/Profile/Pfp1.jpg" 
+          alt="Foto Profil Putu Aditya Udiana" 
+          class="avatar-img" 
+          id="authorAvatar" 
+        />
+      </div>
+
+      <!-- CUSTOMIZE: Nama Penulis -->
+      <h2 class="profile-name">Putu Aditya Udiana</h2>
+      
+      <!-- CUSTOMIZE: Bio Singkat Penulis -->
+      <p class="profile-bio">
+        Computer Science Student at Undiksha | Software Engineering Intern at PT Laksita Emi Saguna
+      </p>
+
+      <!-- Social Media Links (Clean SVG Icons) -->
+      <!-- CUSTOMIZE: Ganti href="#" dengan tautan akun profil Anda -->
+      <div class="profile-socials">
+        <!-- GitHub -->
+        <a href="https://github.com/PtAdityaudiana" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="www.linkedin.com/in/putu-aditya-udiana-645160424" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/adityaudiana_16" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:aditya.udiana@undiksha.ac.id" class="social-link" title="Kirim Email" aria-label="Email">
+          <svg viewBox="0 0 24 24">
+            <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Widgets -->
+    <div class="drawer-widgets">
+
+      <!-- Widget: Archive (Accordion) -->
+      <div class="widget-group">
+        <div class="widget-title" id="archiveToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="archiveList">
+          <span>Arsip Blog</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        
+        <ul id="archiveList" class="archive-list">
+          <li class="archive-item-group">
+            <div class="archive-year">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>2026 (3)</span>
+            </div>
+            <ul class="archive-sublist">
+              <li class="archive-item">
+                <a href="post-1.html" class="archive-link">
+                  <span>October
+                  </span>
+                  <span class="archive-count">1</span>
+                </a>
+              </li>
+              <li class="archive-item">
+                <a href="post-2.html" class="archive-link">
+                  <span>October</span>
+                  <span class="archive-count">1</span>
+                </a>
+              </li>
+              <li class="archive-item">
+                <a href="post-3.html" class="archive-link">
+                  <span>September</span>
+                  <span class="archive-count">1</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Widget: Labels Filter -->
+      <div class="widget-group">
+        <div class="widget-title" id="labelsToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="labelsCloud">
+          <span>Label Topik</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        
+        <div id="labelsCloud" class="labels-cloud">
+          <button class="label-pill" data-label="all">
+            <span>#All</span>
+            <span class="count">3</span>
+          </button>
+          <button class="label-pill" data-label="Internship">
+            <span>#Internship</span>
+            <span class="count">3</span>
+          </button>
+          <button class="label-pill" data-label="SoftwareDevelopment">
+            <span>#SoftwareDevelopment</span>
+            <span class="count">1</span>
+          </button>
+          <button class="label-pill" data-label="QualityAssurance">
+            <span>#QualityAssurance</span>
+            <span class="count">1</span>
+          </button>
+          <button class="label-pill" data-label="TechnicalWriting">
+            <span>#TechnicalWriting</span>
+            <span class="count">2</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="drawer-footer">
+      <p>&copy; 2026 Putu Aditya Udiana.<br>PT Laksita Emi Saguna.</p>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       ACTIVE FILTER BAR (DYNAMIC FEEDBACK)
+       ======================================================================== -->
+  <div class="filter-container">
+    <div id="activeFilterBar" class="active-filter-bar">
+      <span>Menampilkan postingan dengan filter: <strong id="filterLabelName">#Internship</strong></span>
+      <button id="clearFilterBtn" class="filter-clear-btn">Reset Filter</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN FEED (SINGLE COLUMN CENTERED, MAX-WIDTH 820PX)
+       ======================================================================== -->
+  <main class="main-feed-container" role="main">
+    
+    <div class="feed-header">
+      <h3 class="feed-heading">Postingan Blog</h3>
+      <span class="feed-counter" id="postCountDisplay">3 artikel</span>
+    </div>
+
+    <!-- POST LIST -->
+    <div class="post-list" id="postList">
+
+      <!-- ====================================================================
+           SECTION 1 (Project 3: Dashboard SIMPEG UNMAS)
+           ==================================================================== -->
+      <article class="post-card" id="post-1" data-labels="SoftwareDevelopment,Internship" data-title="Dari Dokumentasi ke Pengembangan Fitur Analitik">
+        <div class="post-inner">
+          
+          <!-- Card Header (Date, Share, Title, Labels) -->
+          <header class="post-header">
+            <div class="post-meta-top">
+              <time class="post-date" datetime="2026-10-01">October 1, 2026</time>
+              
+              <!-- Share Button -->
+              <button class="post-share-btn" data-share-title="Dari Dokumentasi ke Pengembangan Fitur Analitik: Dashboard SIMPEG UNMAS" data-share-url="post-1.html" aria-label="Bagikan artikel ini" title="Bagikan Tautan">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Post Title (Links to dedicated post-1.html page) -->
+            <h2 class="post-title">
+              <a href="post-1.html">Pembuatan Modul Visualisasi Sebaran Kepegawaian Dashboard SIMPEG UNMAS</a>
+            </h2>
+
+            <!-- Labels -->
+            <div class="post-labels">
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="SoftwareDevelopment">#SoftwareDevelopment</a>
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="Internship">#Internship</a>
+            </div>
+          </header>
+
+          <!-- Area Gambar / Thumbnail (Rasio 16:9, Rounded 8px) -->
+          <div class="post-media-wrap">
+            <a href="post-1.html" style="display: block; width: 100%; height: 100%;">
+              <!-- CUSTOMIZE THUMBNAIL: Ganti dengan <img src="assets/images/simpeg.png" alt="Dashboard SIMPEG UNMAS" class="post-img" /> -->
+              <div class="media-placeholder">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span class="placeholder-title">PLACEHOLDER</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Storytelling Content Preview -->
+          <div class="post-content">
+            <p>
+              Memasuki fase ketiga perjalanan magang saya di PT Laksita Emi Saguna, suasana kerja dan jenis tantangan yang saya hadapi berubah cukup drastis. Jika di dua proyek awal saya lebih banyak berkutat di balik layar sebagai penyusun dokumentasi teknis dan penguji kualitas sistem, pada proyek ketiga ini saya akhirnya diberi kesempatan untuk terjun langsung ke ranah pengembangan perangkat lunak (<em>software development</em>) bersama tim pengembang...
+            </p>
+          </div>
+
+          <!-- Card Footer (Links to dedicated post-1.html page) -->
+          <footer class="post-footer">
+            <a href="post-1.html" class="btn-read-more">
+              <span class="btn-text">Baca Selengkapnya</span>
+              <svg viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </footer>
+
+        </div>
+      </article>
+
+
+      <!-- ====================================================================
+           SECTION 2 (Project 2: Testing & User Guide SIM Penganggaran)
+           ==================================================================== -->
+      <article class="post-card" id="post-2" data-labels="QualityAssurance,TechnicalWriting,Internship" data-title="Menyelami Logika Anggaran Kampus">
+        <div class="post-inner">
+          
+          <!-- Card Header (Date, Share, Title, Labels) -->
+          <header class="post-header">
+            <div class="post-meta-top">
+              <time class="post-date" datetime="2026-09-14">September 14, 2026</time>
+              
+              <!-- Share Button -->
+              <button class="post-share-btn" data-share-title="Menyelami Logika Anggaran Kampus: SIM Penganggaran" data-share-url="post-2.html" aria-label="Bagikan artikel ini" title="Bagikan Tautan">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Post Title (Links to dedicated post-2.html page) -->
+            <h2 class="post-title">
+              <a href="post-2.html">Pengalaman Melakukan Testing dan Menyusun User Guide SIM Penganggaran</a>
+            </h2>
+
+            <!-- Labels -->
+            <div class="post-labels">
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="QualityAssurance">#QualityAssurance</a>
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="TechnicalWriting">#TechnicalWriting</a>
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="Internship">#Internship</a>
+            </div>
+          </header>
+
+          <!-- Area Gambar / Thumbnail -->
+          <div class="post-media-wrap">
+            <a href="post-2.html" style="display: block; width: 100%; height: 100%;">
+              <img src="image/SIMPENG/SIMPENG_page-0001.jpg" alt="Dokumentasi &amp; User Guide SIM Penganggaran UNMAS" class="post-img" loading="lazy" />
+            </a>
+          </div>
+
+          <!-- Storytelling Content Preview -->
+          <div class="post-content">
+            <p>
+              Setelah berhasil menyelesaikan tugas dokumentasi pertama, mentor mempercayakan proyek kedua yang tingkat kompleksitas alur bisnisnya jauh lebih menantang, yaitu Sistem Informasi Manajemen (SIM) Penganggaran yang terintegrasi di dalam ekosistem portal SATU UNMAS...
+            </p>
+          </div>
+
+          <!-- Card Footer (Links to dedicated post-2.html page) -->
+          <footer class="post-footer">
+            <a href="post-2.html" class="btn-read-more">
+              <span class="btn-text">Baca Selengkapnya</span>
+              <svg viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </footer>
+
+        </div>
+      </article>
+
+
+      <!-- ====================================================================
+           SECTION 3 (Project 1: User Guide SIM RPL)
+           ==================================================================== -->
+      <article class="post-card" id="post-3" data-labels="TechnicalWriting,Internship" data-title="Langkah Pertama di Dunia Industri: SIM RPL">
+        <div class="post-inner">
+          
+          <!-- Card Header (Date, Share, Title, Labels) -->
+          <header class="post-header">
+            <div class="post-meta-top">
+              <time class="post-date" datetime="2026-09-01">September 1, 2026</time>
+              
+              <!-- Share Button -->
+              <button class="post-share-btn" data-share-title="Langkah Pertama di Dunia Industri: User Guide SIM RPL" data-share-url="post-3.html" aria-label="Bagikan artikel ini" title="Bagikan Tautan">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Post Title (Links to dedicated post-3.html page) -->
+            <h2 class="post-title">
+              <a href="post-3.html">Langkah Pertama: Penyusunan User Guide SIM RPL</a>
+            </h2>
+
+            <!-- Labels -->
+            <div class="post-labels">
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="TechnicalWriting">#TechnicalWriting</a>
+              <a href="javascript:void(0)" class="post-tag" data-label-filter="Internship">#Internship</a>
+            </div>
+          </header>
+
+          <!-- Area Gambar / Thumbnail -->
+          <div class="post-media-wrap">
+            <a href="post-3.html" style="display: block; width: 100%; height: 100%;">
+              <img src="image/RPL/RPL_page-0001.jpg" alt="Buku Petunjuk Pengguna SIM RPL UNMAS" class="post-img" loading="lazy" />
+            </a>
+          </div>
+
+          <!-- Storytelling Content Preview -->
+          <div class="post-content">
+            <p>
+              Setiap perjalanan magang pasti memiliki titik mula yang menjadi masa adaptasi paling berkesan, dan bagi saya, titik itu adalah proyek penyusunan dokumen <em>User Guide</em> untuk Sistem Manajemen Layanan Rekognisi Pembelajaran Lampau (SIM RPL) Universitas Mahasaraswati Denpasar...
+            </p>
+          </div>
+
+          <!-- Card Footer (Links to dedicated post-3.html page) -->
+          <footer class="post-footer">
+            <a href="post-3.html" class="btn-read-more">
+              <span class="btn-text">Baca Selengkapnya</span>
+              <svg viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </footer>
+
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Empty State for Search Filter -->
+    <div id="noPostsFound" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
+      <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text-primary);">Tidak ada artikel yang cocok</p>
+      <p style="font-size: 0.85rem; margin-bottom: 1rem;">Coba gunakan kata kunci lain atau bersihkan filter.</p>
+      <button id="resetSearchBtn" style="font-size: 0.82rem; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline;">Kembalikan Semua Artikel</button>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       BLOG FOOTER
+       ======================================================================== -->
+  <footer class="blog-footer">
+    <div class="footer-inner">
+      <ul class="footer-nav">
+        <li><a href="post-1.html">Dashboard SIMPEG</a></li>
+        <li><a href="post-2.html">Testing SIM Penganggaran</a></li>
+        <li><a href="post-3.html">User Guide SIM RPL</a></li>
+        <li><a href="https://github.com/PtAdityaudiana" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="footer-credits">
+        Dokumentasi Magang Mahasiswa Universitas Pendidikan Ganesha (Undiksha)<br>
+        di PT Laksita Emi Saguna &bull; 2026.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING BACK TO TOP BUTTON
+       ======================================================================== -->
+  <button id="backToTopBtn" class="back-to-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION (FOR SHARE ACTION)
+       ======================================================================== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

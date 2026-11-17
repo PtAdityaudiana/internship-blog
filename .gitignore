@@ -1,0 +1,7 @@
+# Ignore README.md sementara waktu
+README.md
+readme.md
+
+# File arsip & dokumen PDF mentah (opsional, agar repo tetap ringan)
+*.zip
+image/*.zip

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menyelami Logika Anggaran Kampus: Testing & User Guide SIM Penganggaran | Putu Aditya Udiana</title>
+  <meta name="description" content="Pengalaman melakukan testing dan menyusun User Guide SIM Penganggaran di PT Laksita Emi Saguna oleh Putu Aditya Udiana." />
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       BLOG HEADER (CLEAN BLOGGER STYLE)
+       ======================================================================== -->
+  <header class="blog-header" role="banner">
+    <div class="header-container">
+      
+      <!-- Left: Back Button to Homepage -->
+      <div class="header-left">
+        <a href="index.html" class="icon-btn header-back-btn" aria-label="Kembali ke halaman utama" title="Kembali ke Beranda">
+          <svg viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Center: Main Blog Title (No Hover Color Change) -->
+      <div class="header-center">
+        <h1 class="blog-title">
+          <a href="index.html">Internship Journey at PT Laksita Emi Saguna</a>
+        </h1>
+      </div>
+
+      <!-- Right: Search Trigger Button -->
+      <div class="header-right">
+        <button id="searchOpenBtn" class="icon-btn" aria-label="Cari artikel magang" title="Cari Postingan">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SEARCH MODAL OVERLAY
+       ======================================================================== -->
+  <div id="searchOverlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Pencarian Artikel">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari topik atau kata kunci artikel..." autocomplete="off" />
+        <button id="searchCloseBtn" class="search-close-btn" aria-label="Tutup pencarian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="search-modal-body">
+        <p>Topik populer:</p>
+        <div class="search-hints">
+          <a href="post-1.html" class="search-hint-tag">SIMPEG UNMAS</a>
+          <a href="post-2.html" class="search-hint-tag">SIM Penganggaran</a>
+          <a href="post-3.html" class="search-hint-tag">SIM RPL</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SINGLE ARTICLE DETAIL CONTAINER
+       ======================================================================== -->
+  <main class="post-detail-container" role="main">
+    
+    <article class="post-detail-card">
+      
+      <!-- Card Header: Title with Share Icon -->
+      <header class="post-detail-header">
+        <div class="post-detail-title-row">
+          <h1 class="post-detail-title">
+            Pengalaman Melakukan Testing dan Menyusun User Guide SIM Penganggaran
+          </h1>
+
+          <!-- Share Button with Toast Action -->
+          <button class="post-share-btn" data-share-title="Menyelami Logika Anggaran Kampus: SIM Penganggaran" data-share-url="post-2.html" aria-label="Bagikan artikel ini" title="Bagikan Tautan">
+            <svg viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+        </div>
+
+        <time class="post-detail-date" datetime="2026-09-14">September 14, 2026</time>
+
+        <!-- Labels -->
+        <div class="post-labels">
+          <span class="post-tag">#QualityAssurance</span>
+          <span class="post-tag">#TechnicalWriting</span>
+          <span class="post-tag">#Internship</span>
+        </div>
+      </header>
+
+      <!-- Area Gambar / Thumbnail -->
+      <div class="post-media-wrap">
+        <img src="image/SIMPENG/SIMPENG_page-0001.jpg" alt="Dokumentasi &amp; User Guide SIM Penganggaran UNMAS" class="post-img" />
+      </div>
+
+      <!-- Article Full Content (Exact Storytelling Text) -->
+      <div class="post-detail-body">
+        <p>
+          Sebelum terjun ke pengembangan dashboard, saya terlibat dalam siklus penjaminan mutu dan dokumentasi pada proyek Sistem Informasi Manajemen (SIM) Penganggaran yang terintegrasi melalui portal SATU UNMAS. Pada proyek yang saat ini masih dalam tahap penyempurnaan ini, tugas utama saya mencakup melakukan pengujian fungsional (manual testing) pada berbagai alur bisnis sistem sekaligus menyusun buku petunjuk pengguna (User Guide) untuk beragam hak akses (role), mulai dari Staff Fakultas, Wakil Dekan II, hingga Rektor. Menguji sistem keuangan kampus yang memiliki alur persetujuan berjenjang enam fase tentu menuntut ketelitian ekstra, terutama saat memverifikasi perhitungan pagu anggaran, rincian belanja, serta alur pengajuan proposal kegiatan mahasiswa. Pengalaman ini melatih kepekaan saya dalam menemukan celah alur aplikasi sejak dini dan menerjemahkan fitur-fitur teknis yang kompleks menjadi langkah operasional yang mudah dipahami oleh pengguna akhir.
+        </p>
+      </div>
+
+      <!-- Post Navigation Bar -->
+      <nav class="post-nav-bar" aria-label="Navigasi Artikel">
+        <a href="post-1.html" class="post-nav-link">
+          <svg viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Dashboard SIMPEG</span>
+        </a>
+
+        <a href="post-3.html" class="post-nav-link">
+          <span>User Guide SIM RPL</span>
+          <svg viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </nav>
+
+    </article>
+
+  </main>
+
+  <!-- ========================================================================
+       BLOG FOOTER
+       ======================================================================== -->
+  <footer class="blog-footer">
+    <div class="footer-inner">
+      <ul class="footer-nav">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="post-1.html">Dashboard SIMPEG</a></li>
+        <li><a href="post-2.html">Testing SIM Penganggaran</a></li>
+        <li><a href="post-3.html">User Guide SIM RPL</a></li>
+      </ul>
+      <p class="footer-credits">
+        Dokumentasi Magang Mahasiswa Universitas Pendidikan Ganesha (Undiksha)<br>
+        di PT Laksita Emi Saguna &bull; 2026.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING BACK TO TOP BUTTON
+       ======================================================================== -->
+  <button id="backToTopBtn" class="back-to-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION (FOR SHARE ACTION)
+       ======================================================================== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
