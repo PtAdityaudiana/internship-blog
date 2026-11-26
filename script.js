@@ -92,10 +92,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     postCards.forEach((card) => {
       const cardTitle = card.querySelector('.post-title')?.textContent.toLowerCase() || '';
-      const cardLabels = card.getAttribute('data-labels')?.toLowerCase() || '';
       const cardText = card.querySelector('.post-content')?.textContent.toLowerCase() || '';
 
-      const isMatch = !term || cardTitle.includes(term) || cardLabels.includes(term) || cardText.includes(term);
+      const isMatch = !term || cardTitle.includes(term) || cardText.includes(term);
 
       if (isMatch) {
         card.style.display = '';
@@ -124,7 +123,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
-      filterPosts(e.target.value);
+      const val = e.target.value;
+      if (currentSection === 'logbook') {
+        if (logbookSearchInput) logbookSearchInput.value = val;
+        applyLogbookFilters();
+      } else if (currentSection === 'all') {
+        filterPosts(val);
+        if (logbookSearchInput) logbookSearchInput.value = val;
+        applyLogbookFilters();
+      } else {
+        filterPosts(val);
+      }
     });
   }
 
@@ -134,7 +143,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const query = hint.getAttribute('data-query');
       if (query && searchInput) {
         searchInput.value = query;
-        filterPosts(query);
+        if (currentSection === 'logbook') {
+          if (logbookSearchInput) logbookSearchInput.value = query;
+          applyLogbookFilters();
+        } else if (currentSection === 'all') {
+          filterPosts(query);
+          if (logbookSearchInput) logbookSearchInput.value = query;
+          applyLogbookFilters();
+        } else {
+          filterPosts(query);
+        }
         closeSearch();
       }
     });
@@ -143,8 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const resetAllFilters = () => {
     if (searchInput) searchInput.value = '';
     filterPosts('');
-    document.querySelectorAll('.label-pill').forEach(p => p.classList.remove('active'));
-    document.querySelector('.label-pill[data-label="all"]')?.classList.add('active');
   };
 
   if (resetSearchBtn) resetSearchBtn.addEventListener('click', resetAllFilters);
@@ -152,38 +168,193 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ==========================================================================
-     3. LABELS FILTERING (FEED)
+     3. SECTION SWITCHER (PROJECTS / WEEKLY LOGBOOK / ALL)
      ========================================================================== */
-  const labelPills = document.querySelectorAll('.label-pill');
-  const postInlineTags = document.querySelectorAll('[data-label-filter]');
+  const sectionTabs = document.querySelectorAll('.section-tab');
+  const projectsSection = document.getElementById('projectsSection');
+  const logbookSection = document.getElementById('logbookSection');
+  let currentSection = 'projects';
 
-  const handleLabelFilter = (labelName) => {
-    labelPills.forEach(p => p.classList.remove('active'));
-    const matchedPill = document.querySelector(`.label-pill[data-label="${labelName}"]`);
-    if (matchedPill) matchedPill.classList.add('active');
+  const setActiveSection = (sectionName, updateHash = false) => {
+    if (!projectsSection || !logbookSection) return;
+    const validSections = ['projects', 'logbook', 'all'];
+    const target = validSections.includes(sectionName) ? sectionName : 'projects';
+    currentSection = target;
 
-    if (labelName === 'all') {
-      filterPosts('');
-    } else {
-      filterPosts(labelName);
+    sectionTabs.forEach((tab) => {
+      const isActive = tab.getAttribute('data-section') === target;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
+
+    projectsSection.classList.toggle('section-hidden', target === 'logbook');
+    logbookSection.classList.toggle('section-hidden', target === 'projects');
+
+    if (updateHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', `#${target}`);
     }
-    closeDrawer();
   };
 
-  labelPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const label = pill.getAttribute('data-label');
-      handleLabelFilter(label);
+  sectionTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-section');
+      setActiveSection(target, true);
     });
   });
 
-  postInlineTags.forEach((tag) => {
-    tag.addEventListener('click', (e) => {
-      e.preventDefault();
-      const label = tag.getAttribute('data-label-filter');
-      handleLabelFilter(label);
-    });
+  // Sync section with initial URL hash if present (#projects, #logbook, #all)
+  const initialHash = window.location.hash.replace('#', '').toLowerCase();
+  if (['projects', 'logbook', 'all'].includes(initialHash)) {
+    setActiveSection(initialHash, false);
+  }
+
+
+  /* ==========================================================================
+     3B. WEEKLY LOGBOOK (ACCORDION, SORT & QUICK SEARCH)
+     ========================================================================== */
+  const logbookList = document.getElementById('logbookList');
+  const logbookCards = Array.from(document.querySelectorAll('.logbook-card'));
+  const logbookSearchInput = document.getElementById('logbookSearchInput');
+  const logbookSearchClear = document.getElementById('logbookSearchClear');
+  const logbookSortBtn = document.getElementById('logbookSortBtn');
+  const logbookSortLabel = document.getElementById('logbookSortLabel');
+  const logbookToggleAllBtn = document.getElementById('logbookToggleAllBtn');
+  const logbookToggleAllLabel = document.getElementById('logbookToggleAllLabel');
+  const logbookCountDisplay = document.getElementById('logbookCountDisplay');
+  const noLogbookFound = document.getElementById('noLogbookFound');
+  const resetLogbookBtn = document.getElementById('resetLogbookBtn');
+
+  let logbookSortOrder = 'desc'; // 'desc' = Terbaru ke Terlama (13 -> 1), 'asc' = Minggu 1 -> 13
+
+  const setCardOpenState = (card, isOpen) => {
+    card.classList.toggle('is-open', isOpen);
+    const trigger = card.querySelector('.logbook-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  const syncToggleAllButton = () => {
+    if (!logbookToggleAllBtn || !logbookToggleAllLabel) return;
+    const visibleCards = logbookCards.filter((card) => card.style.display !== 'none');
+    const allOpen = visibleCards.length > 0 && visibleCards.every((card) => card.classList.contains('is-open'));
+    logbookToggleAllBtn.setAttribute('data-expanded', String(allOpen));
+    logbookToggleAllLabel.textContent = allOpen ? 'Tutup Semua' : 'Buka Semua';
+  };
+
+  // Individual accordion click
+  logbookCards.forEach((card) => {
+    const trigger = card.querySelector('.logbook-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', () => {
+        const willOpen = !card.classList.contains('is-open');
+        setCardOpenState(card, willOpen);
+        syncToggleAllButton();
+      });
+    }
   });
+
+  // Apply keyword search on Weekly Logbook
+  const applyLogbookFilters = () => {
+    if (!logbookCards.length) return;
+    const query = (logbookSearchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    if (logbookSearchClear) {
+      logbookSearchClear.style.display = query ? 'inline-flex' : 'none';
+    }
+
+    logbookCards.forEach((card) => {
+      const cardText = card.textContent.toLowerCase();
+      const matchesQuery = !query || cardText.includes(query);
+
+      if (matchesQuery) {
+        card.style.display = '';
+        visibleCount++;
+        // Auto-expand matching items during active keyword search for quick reading
+        if (query) {
+          setCardOpenState(card, true);
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (logbookCountDisplay) {
+      logbookCountDisplay.textContent =
+        visibleCount === logbookCards.length
+          ? `${logbookCards.length} minggu`
+          : `${visibleCount} dari ${logbookCards.length} minggu`;
+    }
+
+    if (noLogbookFound) {
+      noLogbookFound.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    if (logbookList) {
+      logbookList.style.display = visibleCount === 0 ? 'none' : '';
+    }
+
+    syncToggleAllButton();
+  };
+
+  // Search input listeners
+  if (logbookSearchInput) {
+    logbookSearchInput.addEventListener('input', applyLogbookFilters);
+  }
+
+  if (logbookSearchClear) {
+    logbookSearchClear.addEventListener('click', () => {
+      if (logbookSearchInput) {
+        logbookSearchInput.value = '';
+        logbookSearchInput.focus();
+      }
+      applyLogbookFilters();
+    });
+  }
+
+  // Sort order toggle (Terbaru ke Terlama <-> Minggu 1 ke Minggu 13)
+  if (logbookSortBtn && logbookList) {
+    logbookSortBtn.addEventListener('click', () => {
+      logbookSortOrder = logbookSortOrder === 'desc' ? 'asc' : 'desc';
+      logbookSortBtn.setAttribute('data-order', logbookSortOrder);
+      if (logbookSortLabel) {
+        logbookSortLabel.textContent =
+          logbookSortOrder === 'desc' ? 'Terbaru ke Terlama' : 'Minggu 1 ke Minggu 13';
+      }
+
+      const sorted = [...logbookCards].sort((a, b) => {
+        const weekA = Number(a.getAttribute('data-week')) || 0;
+        const weekB = Number(b.getAttribute('data-week')) || 0;
+        return logbookSortOrder === 'desc' ? weekB - weekA : weekA - weekB;
+      });
+
+      const fragment = document.createDocumentFragment();
+      sorted.forEach((card) => fragment.appendChild(card));
+      logbookList.appendChild(fragment);
+    });
+  }
+
+  // Expand All / Collapse All toggle
+  if (logbookToggleAllBtn) {
+    logbookToggleAllBtn.addEventListener('click', () => {
+      const isAllExpanded = logbookToggleAllBtn.getAttribute('data-expanded') === 'true';
+      const nextState = !isAllExpanded;
+      logbookCards.forEach((card) => {
+        if (card.style.display !== 'none') {
+          setCardOpenState(card, nextState);
+        }
+      });
+      syncToggleAllButton();
+    });
+  }
+
+  if (resetLogbookBtn) {
+    resetLogbookBtn.addEventListener('click', () => {
+      if (logbookSearchInput) logbookSearchInput.value = '';
+      applyLogbookFilters();
+    });
+  }
+
+  syncToggleAllButton();
 
 
   /* ==========================================================================
@@ -191,22 +362,12 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const archiveToggle = document.getElementById('archiveToggle');
   const archiveList = document.getElementById('archiveList');
-  const labelsToggle = document.getElementById('labelsToggle');
-  const labelsCloud = document.getElementById('labelsCloud');
 
   if (archiveToggle && archiveList) {
     archiveToggle.addEventListener('click', () => {
       const isCollapsed = archiveList.classList.toggle('collapsed');
       archiveToggle.classList.toggle('collapsed', isCollapsed);
       archiveToggle.setAttribute('aria-expanded', !isCollapsed);
-    });
-  }
-
-  if (labelsToggle && labelsCloud) {
-    labelsToggle.addEventListener('click', () => {
-      const isCollapsed = labelsCloud.classList.toggle('collapsed');
-      labelsToggle.classList.toggle('collapsed', isCollapsed);
-      labelsToggle.setAttribute('aria-expanded', !isCollapsed);
     });
   }
 

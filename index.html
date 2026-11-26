@@ -205,39 +205,6 @@
         </ul>
       </div>
 
-      <!-- Widget: Labels Filter -->
-      <div class="widget-group">
-        <div class="widget-title" id="labelsToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="labelsCloud">
-          <span>Label Topik</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </div>
-        
-        <div id="labelsCloud" class="labels-cloud">
-          <button class="label-pill" data-label="all">
-            <span>#All</span>
-            <span class="count">3</span>
-          </button>
-          <button class="label-pill" data-label="Internship">
-            <span>#Internship</span>
-            <span class="count">3</span>
-          </button>
-          <button class="label-pill" data-label="SoftwareDevelopment">
-            <span>#SoftwareDevelopment</span>
-            <span class="count">1</span>
-          </button>
-          <button class="label-pill" data-label="QualityAssurance">
-            <span>#QualityAssurance</span>
-            <span class="count">1</span>
-          </button>
-          <button class="label-pill" data-label="TechnicalWriting">
-            <span>#TechnicalWriting</span>
-            <span class="count">2</span>
-          </button>
-        </div>
-      </div>
-
     </div>
 
     <!-- Drawer Footer -->
@@ -247,12 +214,46 @@
   </aside>
 
   <!-- ========================================================================
+       SECTION SWITCHER / NAVIGATION TABS
+       ======================================================================== -->
+  <nav class="section-tabs-container" aria-label="Navigasi Bagian Blog">
+    <div class="section-tabs" role="tablist">
+      <button type="button" class="section-tab active" role="tab" id="tabProjects" data-section="projects" aria-selected="true" aria-controls="projectsSection">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Projects</span>
+        <span class="tab-count">3</span>
+      </button>
+      <button type="button" class="section-tab" role="tab" id="tabLogbook" data-section="logbook" aria-selected="false" aria-controls="logbookSection">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Weekly Logbook</span>
+        <span class="tab-count">13 Weeks</span>
+      </button>
+      <button type="button" class="section-tab" role="tab" id="tabAll" data-section="all" aria-selected="false" aria-controls="projectsSection logbookSection">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>All</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
        ACTIVE FILTER BAR (DYNAMIC FEEDBACK)
        ======================================================================== -->
   <div class="filter-container">
     <div id="activeFilterBar" class="active-filter-bar">
-      <span>Menampilkan postingan dengan filter: <strong id="filterLabelName">#Internship</strong></span>
-      <button id="clearFilterBtn" class="filter-clear-btn">Reset Filter</button>
+      <span>Menampilkan hasil pencarian: <strong id="filterLabelName"></strong></span>
+      <button id="clearFilterBtn" class="filter-clear-btn">Reset Pencarian</button>
     </div>
   </div>
 
@@ -261,21 +262,25 @@
        ======================================================================== -->
   <main class="main-feed-container" role="main">
     
-    <div class="feed-header">
-      <h3 class="feed-heading">Postingan Blog</h3>
-      <span class="feed-counter" id="postCountDisplay">3 artikel</span>
-    </div>
+    <!-- ======================================================================
+         SECTION 1: PROJECTS (3 KARTU PROYEK UTAMA)
+         ====================================================================== -->
+    <section id="projectsSection" class="blog-section" aria-labelledby="projectsHeading">
+      <div class="feed-header">
+        <h3 class="feed-heading" id="projectsHeading">Projects</h3>
+        <span class="feed-counter" id="postCountDisplay">3 artikel</span>
+      </div>
 
-    <!-- POST LIST -->
-    <div class="post-list" id="postList">
+      <!-- POST LIST -->
+      <div class="post-list" id="postList">
 
       <!-- ====================================================================
            SECTION 1 (Project 3: Dashboard SIMPEG UNMAS)
            ==================================================================== -->
-      <article class="post-card" id="post-1" data-labels="SoftwareDevelopment,Internship" data-title="Dari Dokumentasi ke Pengembangan Fitur Analitik">
+      <article class="post-card" id="post-1" data-title="Dari Dokumentasi ke Pengembangan Fitur Analitik">
         <div class="post-inner">
           
-          <!-- Card Header (Date, Share, Title, Labels) -->
+          <!-- Card Header (Date, Share, Title) -->
           <header class="post-header">
             <div class="post-meta-top">
               <time class="post-date" datetime="2026-10-01">October 1, 2026</time>
@@ -296,12 +301,6 @@
             <h2 class="post-title">
               <a href="post-1.html">Pembuatan Modul Visualisasi Sebaran Kepegawaian Dashboard SIMPEG UNMAS</a>
             </h2>
-
-            <!-- Labels -->
-            <div class="post-labels">
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="SoftwareDevelopment">#SoftwareDevelopment</a>
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="Internship">#Internship</a>
-            </div>
           </header>
 
           <!-- Area Gambar / Thumbnail (Rasio 16:9, Rounded 8px) -->
@@ -343,10 +342,10 @@
       <!-- ====================================================================
            SECTION 2 (Project 2: Testing & User Guide SIM Penganggaran)
            ==================================================================== -->
-      <article class="post-card" id="post-2" data-labels="QualityAssurance,TechnicalWriting,Internship" data-title="Menyelami Logika Anggaran Kampus">
+      <article class="post-card" id="post-2" data-title="Menyelami Logika Anggaran Kampus">
         <div class="post-inner">
           
-          <!-- Card Header (Date, Share, Title, Labels) -->
+          <!-- Card Header (Date, Share, Title) -->
           <header class="post-header">
             <div class="post-meta-top">
               <time class="post-date" datetime="2026-09-14">September 14, 2026</time>
@@ -367,13 +366,6 @@
             <h2 class="post-title">
               <a href="post-2.html">Pengalaman Melakukan Testing dan Menyusun User Guide SIM Penganggaran</a>
             </h2>
-
-            <!-- Labels -->
-            <div class="post-labels">
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="QualityAssurance">#QualityAssurance</a>
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="TechnicalWriting">#TechnicalWriting</a>
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="Internship">#Internship</a>
-            </div>
           </header>
 
           <!-- Area Gambar / Thumbnail -->
@@ -407,10 +399,10 @@
       <!-- ====================================================================
            SECTION 3 (Project 1: User Guide SIM RPL)
            ==================================================================== -->
-      <article class="post-card" id="post-3" data-labels="TechnicalWriting,Internship" data-title="Langkah Pertama di Dunia Industri: SIM RPL">
+      <article class="post-card" id="post-3" data-title="Langkah Pertama di Dunia Industri: SIM RPL">
         <div class="post-inner">
           
-          <!-- Card Header (Date, Share, Title, Labels) -->
+          <!-- Card Header (Date, Share, Title) -->
           <header class="post-header">
             <div class="post-meta-top">
               <time class="post-date" datetime="2026-09-01">September 1, 2026</time>
@@ -431,12 +423,6 @@
             <h2 class="post-title">
               <a href="post-3.html">Langkah Pertama: Penyusunan User Guide SIM RPL</a>
             </h2>
-
-            <!-- Labels -->
-            <div class="post-labels">
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="TechnicalWriting">#TechnicalWriting</a>
-              <a href="javascript:void(0)" class="post-tag" data-label-filter="Internship">#Internship</a>
-            </div>
           </header>
 
           <!-- Area Gambar / Thumbnail -->
@@ -468,12 +454,417 @@
 
     </div>
 
-    <!-- Empty State for Search Filter -->
-    <div id="noPostsFound" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
-      <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text-primary);">Tidak ada artikel yang cocok</p>
-      <p style="font-size: 0.85rem; margin-bottom: 1rem;">Coba gunakan kata kunci lain atau bersihkan filter.</p>
-      <button id="resetSearchBtn" style="font-size: 0.82rem; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline;">Kembalikan Semua Artikel</button>
-    </div>
+      <!-- Empty State for Search Filter -->
+      <div id="noPostsFound" class="empty-state-card" style="display: none;">
+        <p class="empty-state-title">Tidak ada artikel yang cocok</p>
+        <p class="empty-state-desc">Coba gunakan kata kunci lain atau bersihkan filter.</p>
+        <button id="resetSearchBtn" class="empty-state-btn">Kembalikan Semua Artikel</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: WEEKLY LOGBOOK (13 MINGGU KEGIATAN MAGANG)
+         ====================================================================== -->
+    <section id="logbookSection" class="blog-section section-hidden" aria-labelledby="logbookHeading">
+      <div class="feed-header logbook-feed-header">
+        <div>
+          <h3 class="feed-heading" id="logbookHeading">Weekly Logbook</h3>
+          <p class="feed-subtext">Ringkasan 13 Minggu Kegiatan Magang &bull; 26 Agustus – 20 November 2026</p>
+        </div>
+        <span class="feed-counter" id="logbookCountDisplay">13 minggu</span>
+      </div>
+
+      <!-- Logbook Controls Toolbar -->
+      <div class="logbook-toolbar">
+        <div class="logbook-toolbar-top">
+          <!-- Quick Search Input -->
+          <div class="logbook-search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="logbookSearchInput" class="logbook-search-input" placeholder="Cari kata kunci logbook (misal: Figma, RBAC, SIMPEG)..." autocomplete="off" aria-label="Cari aktivitas di Weekly Logbook" />
+            <button type="button" id="logbookSearchClear" class="logbook-search-clear" aria-label="Hapus pencarian" title="Hapus pencarian" style="display: none;">
+              <svg viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Sort & Expand Controls -->
+          <div class="logbook-actions">
+            <button type="button" id="logbookSortBtn" class="logbook-action-btn" data-order="desc" title="Ubah urutan minggu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="3" y1="6" x2="15" y2="6"></line>
+                <line x1="3" y1="12" x2="11" y2="12"></line>
+                <line x1="3" y1="18" x2="7" y2="18"></line>
+                <polyline points="16 15 19 18 22 15"></polyline>
+                <line x1="19" y1="6" x2="19" y2="18"></line>
+              </svg>
+              <span id="logbookSortLabel">Terbaru ke Terlama</span>
+            </button>
+            <button type="button" id="logbookToggleAllBtn" class="logbook-action-btn" data-expanded="false" title="Buka atau tutup semua minggu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="7 13 12 18 17 13"></polyline>
+                <polyline points="7 6 12 11 17 6"></polyline>
+              </svg>
+              <span id="logbookToggleAllLabel">Buka Semua</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline List (Default: Terbaru ke Terlama, Week 13–11 expanded) -->
+      <div class="logbook-timeline" id="logbookList">
+
+        <!-- Week 13 (Expanded by default) -->
+        <article class="logbook-card is-open" data-week="13">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="true" aria-controls="week-body-13">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 13</span>
+                  <span class="week-date">16 – 20 November 2026</span>
+                </div>
+                <h4 class="logbook-title">Implementasi Backend Service, Seeder Dummy, &amp; Feature Testing SIMPEG</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-13">
+              <div class="logbook-body">
+                <p>Memasuki minggu ketiga belas, pengerjaan teknis proyek Dashboard SIMPEG melaju pesat di lapisan <em>backend</em>. Setelah merampungkan revisi diagram alir teknis pada <em>User Guide</em> SIM Penganggaran di hari Senin, saya fokus menyusun kueri agregasi sebaran pegawai per fakultas, unit struktural, dan program studi. Pada hari Kamis dan Jumat, saya membangun <em>seeder</em> data <em>dummy</em> untuk menguji akurasi kueri, mengimplementasikan <em>service</em> agregasi <em>read-only</em> beserta <em>controller</em> dashboard, serta memastikan seluruh logika berjalan valid melalui pengujian otomatis (<em>Feature Test</em>).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 12 (Expanded by default) -->
+        <article class="logbook-card is-open" data-week="12">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="true" aria-controls="week-body-12">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 12</span>
+                  <span class="week-date">9 – 13 November 2026</span>
+                </div>
+                <h4 class="logbook-title">Desain UI Dashboard SIMPEG di Figma &amp; Perancangan Query Awal</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-12">
+              <div class="logbook-body">
+                <p>Pekan kedua belas menandai pergeseran fokus utama saya menuju pengembangan proyek mandiri Dashboard SIMPEG pada modul <em>Sebaran Pegawai Berbasis Unit Kerja</em>. Setelah menuntaskan penambahan istilah teknis di glosarium serta membuat <em>flowmap</em> sisi teknis untuk SIM Penganggaran di awal pekan, saya terjun penuh merancang antarmuka grafik sebaran pegawai berdasarkan fakultas, unit kerja struktural, dan program studi menggunakan Figma. Di hari Jumat, rancangan desain tersebut mulai saya hubungkan dengan penyusunan logika kueri basis data untuk masing-masing grafik.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 11 (Expanded by default) -->
+        <article class="logbook-card is-open" data-week="11">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="true" aria-controls="week-body-11">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 11</span>
+                  <span class="week-date">2 – 6 November 2026</span>
+                </div>
+                <h4 class="logbook-title">Penyusunan Glosarium Teknis &amp; Penyempurnaan Flowmap Sisi Pengguna</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-11">
+              <div class="logbook-body">
+                <p>Setelah alur bisnis utama selesai, minggu kesebelas difokuskan pada kelengkapan referensi pembaca di dalam <em>User Guide</em> SIM Penganggaran. Mengawali pekan dengan melengkapi diagram <em>flowmap</em> dari sisi pengguna (<em>user-side</em>), saya kemudian menyusun bagian Glosarium yang memuat puluhan istilah khusus, teknis, dan akademik beserta definisi serta rujukannya. Akhir pekan ditutup dengan merapikan tata letak alur kerja dan merevisi beberapa detail diagram serta istilah di dalam glosarium.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 10 -->
+        <article class="logbook-card" data-week="10">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-10">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 10</span>
+                  <span class="week-date">26 – 30 Oktober 2026</span>
+                </div>
+                <h4 class="logbook-title">Finalisasi Userflow Keseluruhan Proses Bisnis SIM Penganggaran</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-10">
+              <div class="logbook-body">
+                <p>Pekan kesepuluh menjadi tonggak penting dalam penyelesaian bagian alur kerja dokumen SIM Penganggaran. Sejak hari Senin hingga Kamis, saya merancang diagram alir umum yang merangkum keseluruhan proses bisnis dari hulu ke hilir, lalu menyempurnakan <em>flowmap</em> Perencanaan Program dan Proposal Kegiatan Mahasiswa. Pada Jumat, 30 Oktober 2026, seluruh <em>userflow</em> proses bisnis tersebut akhirnya rampung dan resmi diintegrasikan ke dalam dokumen <em>User Guide</em> Penganggaran UNMAS.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 9 -->
+        <article class="logbook-card" data-week="9">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-9">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 9</span>
+                  <span class="week-date">19 – 23 Oktober 2026</span>
+                </div>
+                <h4 class="logbook-title">Sinkronisasi Alur Bisnis &amp; Iterasi Revisi Dokumentasi</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-9">
+              <div class="logbook-body">
+                <p>Sepanjang minggu kesembilan, ritme kerja saya berfokus pada penyelarasan diagram alur bisnis dengan pembaruan fitur hasil demo internal mingguan. Saya menyusun kembali <em>flow diagram</em> gabungan untuk proses bisnis Perencanaan Program dan Proposal Kegiatan Mahasiswa, lalu melakukan serangkaian revisi pada dokumen <em>User Guide</em> SIM Penganggaran agar tetap sinkron dengan versi aplikasi terbaru, sembari terus mencicil progres pada proyek SIMPEG.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 8 -->
+        <article class="logbook-card" data-week="8">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-8">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 8</span>
+                  <span class="week-date">12 – 16 Oktober 2026</span>
+                </div>
+                <h4 class="logbook-title">Pemetaan Flowmap Proposal Mahasiswa &amp; Progres Paralel SIMPEG</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-8">
+              <div class="logbook-body">
+                <p>Memasuki pekan kedelapan, fokus dokumentasi bergeser pada pemetaan alur pengajuan dan persetujuan Proposal Kegiatan Mahasiswa. Saya menyusun serangkaian diagram <em>flowmap</em> terpisah untuk membedakan alur <em>Perencanaan Program</em> dan alur <em>Proposal Kegiatan Mahasiswa</em>, diselingi sesi demo internal rutin bersama tim. Pada hari Jumat, pengerjaan kembali berjalan paralel antara penyusunan lanjutan <em>User Guide</em> SIM Penganggaran dan pengembangan proyek mandiri pada SIMPEG.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 7 -->
+        <article class="logbook-card" data-week="7">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-7">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 7</span>
+                  <span class="week-date">5 – 9 Oktober 2026</span>
+                </div>
+                <h4 class="logbook-title">Perancangan Flow Diagram &amp; Demo Internal Bersama Pimpinan Perusahaan</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-7">
+              <div class="logbook-body">
+                <p>Minggu ketujuh banyak dihabiskan untuk memvisualisasikan alur kerja sistem yang rumit ke dalam bentuk diagram alir (<em>flow diagram</em>) pada proses Perencanaan Penganggaran. Di pertengahan minggu, saya mengikuti sesi demo internal SIM Perencanaan dan SIM Penganggaran bersama mentor dan jajaran petinggi PT Laksita Emi Saguna. Berdasarkan hasil evaluasi tersebut, saya melanjutkan pengerjaan dan revisi <em>User Guide</em> SIM Penganggaran, khususnya pada bagian penjelasan proses utama sistem agar alur berjenjangnya mudah dipahami pengguna.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 6 -->
+        <article class="logbook-card" data-week="6">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-6">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 6</span>
+                  <span class="week-date">28 September – 2 Oktober 2026</span>
+                </div>
+                <h4 class="logbook-title">Approval Berjenjang &amp; Langkah Pertama di Proyek Dashboard SIMPEG</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-6">
+              <div class="logbook-body">
+                <p>Pada awal minggu keenam, saya melanjutkan pengujian skenario <em>review</em> dan <em>approval</em> perencanaan program yang diajukan oleh Staff Prodi melalui akun Wakil Dekan II, dibarengi dengan rapat demo internal untuk membahas penyempurnaan alur sistem. Di tengah pekan, saya mulai mendapat tantangan baru di bidang pengembangan perangkat lunak dengan melakukan observasi skema basis data SIMPEG untuk proyek mandiri. Pada Kamis, 1 Oktober 2026, saya resmi melakukan <em>cloning</em> repositori SIMPEG dan membuat <em>branch</em> kerja mandiri, sebelum kembali mengikuti evaluasi internal SIM Perencanaan dan Penganggaran di hari Jumat.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 5 -->
+        <article class="logbook-card" data-week="5">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-5">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 5</span>
+                  <span class="week-date">21 – 25 September 2026</span>
+                </div>
+                <h4 class="logbook-title">Demo Bersama Pihak UNMAS &amp; Pengujian Alur Wakil Dekan II</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-5">
+              <div class="logbook-body">
+                <p>Dinamika pekan kelima diawali dengan sesi rapat demonstrasi sistem SIM Perencanaan dan Penganggaran bersama mentor dan perwakilan dari pihak UNMAS. Masukan dari sesi demo tersebut menjadi bahan bagi saya untuk mendalami kembali logika proses bisnis dan melakukan revisi pada draf <em>User Guide</em>. Setelah menyampaikan laporan progres kepada mentor, saya menutup minggu ini dengan menguji skenario penetapan (<em>settle</em>) pagu anggaran ke setiap sub-unit menggunakan <em>role</em> Wakil Dekan II (WD 2).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 4 -->
+        <article class="logbook-card" data-week="4">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-4">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 4</span>
+                  <span class="week-date">14 – 18 September 2026</span>
+                </div>
+                <h4 class="logbook-title">Transisi ke SIM Penganggaran &amp; Pemetaan Hak Akses (RBAC)</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-4">
+              <div class="logbook-body">
+                <p>Setelah dokumentasi SIM RPL rampung, minggu keempat menjadi titik awal keterlibatan saya pada proyek kedua yang jauh lebih kompleks, yakni SIM Perencanaan dan Penganggaran UNMAS. Diawali dengan rapat koordinasi bersama tim, saya mulai menguji alur sistem sekaligus menyusun panduan pengguna berdasarkan matriks hak akses (<em>Role-Based Access Control</em> / RBAC). Sepanjang pekan ini, saya mendokumentasikan dan menguji fitur dari perspektif tiga aktor utama, mulai dari <em>Role</em> Rektor, <em>Staff</em> Unit Fakultas, hingga Petinggi Unit Fakultas.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 3 -->
+        <article class="logbook-card" data-week="3">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-3">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 3</span>
+                  <span class="week-date">7 – 11 September 2026</span>
+                </div>
+                <h4 class="logbook-title">Penyempurnaan &amp; Pendalaman Detail Dokumentasi SIM RPL</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-3">
+              <div class="logbook-body">
+                <p>Pekan ketiga berfokus pada tahap pemolesan (<em>refinement</em>) dan pemeriksaan silang (<em>cross-check</em>) terhadap seluruh dokumen <em>User Guide</em> SIM RPL yang telah disusun. Saya merapikan struktur laporan serta memperkaya detail langkah demi langkah pada modul <em>Pilihan Program</em> dan <em>Biodata</em> agar tidak menimbulkan kebingungan bagi pendaftar baru. Di penghujung minggu, penyempurnaan dilanjutkan dengan menambahkan rincian instruksi dan tangkapan layar pada modul <em>Pembayaran</em>, <em>Kelayakan Administrasi</em>, <em>Portofolio</em>, hingga <em>Rekognisi</em>.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 2 -->
+        <article class="logbook-card" data-week="2">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-2">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 2</span>
+                  <span class="week-date">31 Agustus – 4 September 2026</span>
+                </div>
+                <h4 class="logbook-title">Menyelami Alur Calon Mahasiswa &amp; Menyusun Draf User Guide SIM RPL</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-2">
+              <div class="logbook-body">
+                <p>Memasuki minggu kedua, saya mulai melakukan eksplorasi mandiri secara menyeluruh terhadap sistem SIM RPL UNMAS, baik dari sudut pandang calon mahasiswa maupun administrator. Setelah memahami alur bisnisnya, saya mulai menulis buku panduan pengguna dari sisi calon mahasiswa secara bertahap. Penyusunan dimulai dari modul <em>Dashboard</em>, <em>Pilihan Program</em>, dan <em>Biodata</em>, berlanjut ke modul <em>Pengalaman</em>, <em>Pembayaran</em>, dan <em>Kelayakan Administrasi</em>, hingga menuntaskan draf awal untuk modul <em>Portofolio</em> dan <em>Rekognisi Mata Kuliah</em> di akhir pekan.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Week 1 -->
+        <article class="logbook-card" data-week="1">
+          <div class="logbook-dot" aria-hidden="true"></div>
+          <div class="logbook-card-inner">
+            <button type="button" class="logbook-trigger" aria-expanded="false" aria-controls="week-body-1">
+              <div class="logbook-trigger-content">
+                <div class="logbook-meta">
+                  <span class="week-badge">Week 1</span>
+                  <span class="week-date">26 – 28 Agustus 2026</span>
+                </div>
+                <h4 class="logbook-title">Adaptasi Awal, Pengujian Modul Subsidi, dan Penugasan SIM RPL</h4>
+              </div>
+              <span class="logbook-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="logbook-body-wrap" id="week-body-1">
+              <div class="logbook-body">
+                <p>Memulai pekan perdana magang di PT Laksita Emi Saguna, fokus utama saya langsung diarahkan pada proses penjaminan mutu (<em>Quality Assurance</em>) Sistem Keuangan, Perencanaan, dan Penganggaran. Selama dua hari pertama, saya mengeksplorasi dan mencari potensi <em>bug</em> pada fitur Subsidi Rektorat dan Dekanat—mulai dari penanda sumber subsidi, penetapan plafon, penyaluran, hingga pembatalan subsidi—serta menyusun laporan hasil <em>test case</em> untuk diserahkan kepada mentor. Menutup pekan pertama pada hari Jumat, saya menerima penugasan proyek dokumentasi pertama untuk menyusun <em>User Guide</em> Sistem Informasi Manajemen Rekognisi Pembelajaran Lampau (SIM RPL) Universitas Mahasaraswati Denpasar.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty State for Logbook Search -->
+      <div id="noLogbookFound" class="empty-state-card" style="display: none;">
+        <p class="empty-state-title">Tidak ada catatan mingguan yang cocok</p>
+        <p class="empty-state-desc">Coba gunakan kata kunci lain untuk pencarian.</p>
+        <button type="button" id="resetLogbookBtn" class="empty-state-btn">Tampilkan Semua 13 Minggu</button>
+      </div>
+    </section>
 
   </main>
 
