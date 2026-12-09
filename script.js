@@ -311,14 +311,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Sort order toggle (Terbaru ke Terlama <-> Minggu 1 ke Minggu 13)
+  // Sort order toggle (Terbaru ke Terlama <-> Minggu 1 ke Minggu N)
   if (logbookSortBtn && logbookList) {
     logbookSortBtn.addEventListener('click', () => {
       logbookSortOrder = logbookSortOrder === 'desc' ? 'asc' : 'desc';
       logbookSortBtn.setAttribute('data-order', logbookSortOrder);
       if (logbookSortLabel) {
         logbookSortLabel.textContent =
-          logbookSortOrder === 'desc' ? 'Terbaru ke Terlama' : 'Minggu 1 ke Minggu 13';
+          logbookSortOrder === 'desc' ? 'Terbaru ke Terlama' : `Minggu 1 ke Minggu ${logbookCards.length}`;
       }
 
       const sorted = [...logbookCards].sort((a, b) => {
