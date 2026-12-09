@@ -1223,6 +1223,64 @@ img, svg {
   text-align: justify;
 }
 
+/* Daily Logbook Table inside Weekly Accordion */
+.daily-log-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.daily-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.daily-log-table th {
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.daily-log-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.daily-log-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.daily-log-table tbody tr:hover {
+  background: var(--placeholder-bg);
+}
+
+.daily-log-table .col-no {
+  width: 42px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.daily-log-table .col-date,
+.daily-log-table .col-time {
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.daily-log-table .col-activity {
+  min-width: 240px;
+}
+
 /* --------------------------------------------------------------------------
    11. SINGLE POST DETAIL PAGE
    -------------------------------------------------------------------------- */
